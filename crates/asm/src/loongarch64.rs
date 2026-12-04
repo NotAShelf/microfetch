@@ -15,6 +15,7 @@ pub unsafe fn sys_open(path: *const u8, flags: i32) -> i32 {
       in("$a2") flags,
       in("$a3") 0_i32,  // mode
       lateout("$a0") ret,
+      clobber_abi("C"),
       options(nostack)
     );
     ret
@@ -31,6 +32,7 @@ pub unsafe fn sys_read(fd: i32, buf: *mut u8, count: usize) -> isize {
       in("$a1") buf,
       in("$a2") count,
       lateout("$a0") ret,
+      clobber_abi("C"),
       options(nostack)
     );
     ret
@@ -47,6 +49,7 @@ pub unsafe fn sys_write(fd: i32, buf: *const u8, count: usize) -> isize {
       in("$a1") buf,
       in("$a2") count,
       lateout("$a0") ret,
+      clobber_abi("C"),
       options(nostack)
     );
     ret
@@ -61,6 +64,7 @@ pub unsafe fn sys_close(fd: i32) -> i32 {
       in("$a7") 57_i64,  // SYS_close
       in("$a0") fd,
       lateout("$a0") ret,
+      clobber_abi("C"),
       options(nostack)
     );
     ret
@@ -75,6 +79,7 @@ pub unsafe fn sys_uname(buf: *mut UtsNameBuf) -> i32 {
       in("$a7") 160_i64,  // SYS_uname
       in("$a0") buf,
       lateout("$a0") ret,
+      clobber_abi("C"),
       options(nostack)
     );
     ret
@@ -90,6 +95,7 @@ pub unsafe fn sys_statfs(path: *const u8, buf: *mut StatfsBuf) -> i32 {
       in("$a0") path,
       in("$a1") buf,
       lateout("$a0") ret,
+      clobber_abi("C"),
       options(nostack)
     );
     ret
@@ -104,6 +110,7 @@ pub unsafe fn sys_sysinfo(info: *mut SysInfo) -> i64 {
       in("$a7") 179_i64, // __NR_sysinfo
       in("$a0") info,
       lateout("$a0") ret,
+      clobber_abi("C"),
       options(nostack)
     );
     ret
@@ -124,6 +131,7 @@ pub unsafe fn sys_sched_getaffinity(
       in("$a1") mask_size,
       in("$a2") mask,
       lateout("$a0") ret,
+      clobber_abi("C"),
       options(nostack)
     );
     ret
