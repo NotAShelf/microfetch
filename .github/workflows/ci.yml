@@ -97,15 +97,32 @@ jobs:
         run: echo "$RUNNER_TEMP/wild-install" >> "$GITHUB_PATH"
 
       - name: Set up cross toolchain
+        if: ${{ !startsWith(matrix.target, 'mips') }}
         uses: taiki-e/setup-cross-toolchain-action@12b7ad4acfa95a1476779d6c06699b96ec1691f8 # v1.42.0
         with:
           target: ${{ matrix.target }}
+
+      # Ubuntu 26.04 no longer ships the big-endian MIPS GCC toolchains.
+      # These freestanding builds need a linker, not a target libc or sysroot.
+      - name: Install LLD for MIPS
+        if: startsWith(matrix.target, 'mips')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lld
 
       - name: Build
         env:
           TARGET: ${{ matrix.target }}
           BUILD_STD: ${{ matrix.build-std && 'core,alloc,panic_abort' || '' }}
-        run: cargo build --locked --target "$TARGET" ${BUILD_STD:+-Zbuild-std="$BUILD_STD"}
+        run: |
+          args=()
+          if [[ "$TARGET" == mips* ]]; then
+            args+=(
+              --config "target.$TARGET.linker='clang'"
+              --config "target.$TARGET.rustflags=['-Clink-arg=--target=${TARGET/-unknown/}', '-Clink-arg=-fuse-ld=lld']"
+            )
+          fi
+          cargo build --locked --target "$TARGET" ${BUILD_STD:+-Zbuild-std="$BUILD_STD"} "${args[@]}"
 
       # tier-3 targets have no prebuilt std and tests are arch-agnostic, so
       # run them against the host toolchain instead of the cross target.
