@@ -9,7 +9,7 @@ publish                = false
 
 [dependencies]
 criterion.workspace      = true
-hotpath                  = { optional = true, version = "0.33.2" }
+hotpath                  = { optional = true, version = "0.34.0" }
 microfetch-lib.workspace = true
 
 [features]
