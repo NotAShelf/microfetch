@@ -1,8 +1,10 @@
-#[cfg(any(target_os = "linux", target_os = "android"))] use core::mem::MaybeUninit;
+#[cfg(any(target_os = "linux", target_os = "android"))]
+use core::mem::MaybeUninit;
 
 #[cfg(target_os = "macos")]
 use microfetch_asm::darwin::macos_uptime_secs;
-#[cfg(any(target_os = "linux", target_os = "android"))] use microfetch_asm::sys_sysinfo;
+#[cfg(any(target_os = "linux", target_os = "android"))]
+use microfetch_asm::sys_sysinfo;
 
 use crate::StackWriter;
 
